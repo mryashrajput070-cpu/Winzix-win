@@ -1,0 +1,327 @@
+यहाँ आपका पूरा, एक फाइल वाला कोड तैयार है। इसे कॉपी करके अपने प्रोजेक्ट में रिप्लेस कर लें, और फिर गिटहब के ज़रिए रेंडर पर दोबारा डिप्लॉय कर दें:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Winzix - Gaming Platform</title>
+  <style>
+    :root {
+      --bg-dark: #1f1638;
+      --bg-card: #2c204d;
+      --purple: #9b4dca;
+      --purple-grad: linear-gradient(135deg, #7c3aed, #4f46e5);
+      --text-main: #ffffff;
+      --text-muted: #a78bfa;
+      --accent-green: #10b981;
+      --accent-red: #ef4444;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      padding-bottom: 80px;
+    }
+
+    /* Header */
+    header {
+      background: var(--bg-card);
+      padding: 1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .title {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--purple);
+    }
+
+    .user-info { display: flex; align-items: center; gap: 0.5rem; }
+
+    .btn {
+      background: var(--purple-grad);
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .container { padding: 1rem; max-width: 600px; margin: 0 auto; }
+
+    /* Dynamic Banner */
+    .banner-container {
+      position: relative;
+      width: 100%;
+      height: 150px;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+
+    .banner {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, #311b92, #5c6bc0);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.25rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* Nav Grid */
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .nav-item {
+      background: var(--bg-card);
+      padding: 1rem;
+      border-radius: 12px;
+      text-align: center;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+
+    .section-title {
+      margin: 1.5rem 0 1rem;
+      font-size: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Games Grid */
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .game-card {
+      background: var(--bg-card);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .game-image {
+      width: 100%;
+      height: 120px;
+      background: #4a148c;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1rem;
+    }
+
+    .like-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(0,0,0,0.5);
+      border: none;
+      color: white;
+      padding: 5px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .game-title { padding: 0.75rem; text-align: center; font-weight: bold; }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 600px;
+      background: var(--bg-card);
+      display: flex;
+      justify-content: space-around;
+      padding: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .tab {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .tab.active { color: var(--text-main); font-weight: bold; }
+
+    /* Modal / Popups */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.8);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .modal-content {
+      background: var(--bg-card);
+      padding: 2rem;
+      border-radius: 12px;
+      max-width: 400px;
+      width: 90%;
+      text-align: center;
+    }
+
+    .qr-box {
+      background: white;
+      padding: 1rem;
+      border-radius: 8px;
+      display: inline-block;
+      margin: 1rem 0;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="title">Winzix</div>
+  <div class="user-info">
+    <span>Balance: ₹1,000</span>
+    <button class="btn" onclick="openDeposit()">Deposit</button>
+  </div>
+</header>
+
+<div class="container">
+  <!-- Interactive Banner -->
+  <div class="banner-container">
+    <div class="banner" id="banner" onclick="handleBannerClick()">
+      Promotional Banner
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <div class="nav-grid">
+    <div class="nav-item" onclick="switchTab('Home')">Lobby</div>
+    <div class="nav-item" onclick="switchTab('Activity')">Activity</div>
+    <div class="nav-item" onclick="switchTab('VIP')">VIP</div>
+    <div class="nav-item" onclick="switchTab('Support')">Support</div>
+  </div>
+
+  <!-- Games Section -->
+  <div class="section-title">
+    <span>Popular Games</span>
+  </div>
+  
+  <div class="game-grid">
+    <div class="game-card" onclick="openGameModal('Wingo')">
+      <button class="like-btn" onclick="event.stopPropagation(); toggleLike(this)">♡</button>
+      <div class="game-image">Wingo 1Min</div>
+      <div class="game-title">Wingo</div>
+    </div>
+    <div class="game-card" onclick="openGameModal('Aviator')">
+      <button class="like-btn" onclick="event.stopPropagation(); toggleLike(this)">♡</button>
+      <div class="game-image">Aviator</div>
+      <div class="game-title">Aviator</div>
+    </div>
+    <div class="game-card" onclick="openGameModal('Cricket')">
+      <button class="like-btn" onclick="event.stopPropagation(); toggleLike(this)">♡</button>
+      <div class="game-image">Cricket</div>
+      <div class="game-title">Cricket</div>
+    </div>
+    <div class="game-card" onclick="openGameModal('Mines')">
+      <button class="like-btn" onclick="event.stopPropagation(); toggleLike(this)">♡</button>
+      <div class="game-image">Mines</div>
+      <div class="game-title">Mines</div>
+    </div>
+  </div>
+</div>
+
+<!-- Bottom Navigation -->
+<div class="bottom-nav">
+  <div class="tab active" onclick="switchTab('Home')">Home</div>
+  <div class="tab" onclick="switchTab('Activity')">Activity</div>
+  <div class="tab" onclick="switchTab('Promotion')">Promotion</div>
+  <div class="tab" onclick="switchTab('Wallet')">Wallet</div>
+  <div class="tab" onclick="switchTab('Account')">Account</div>
+</div>
+
+<!-- Deposit Modal with Dynamic QR logic -->
+<div class="modal" id="depositModal">
+  <div class="modal-content">
+    <h2>Deposit Funds</h2>
+    <div class="qr-box">
+      <!-- Simulated Dynamic QR -->
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=merchant@upi&am=100" alt="Dynamic QR">
+    </div>
+    <p>Scan to pay ₹100. A new QR is generated for every transaction.</p>
+    <br>
+    <button class="btn" onclick="closeModal('depositModal')">Close</button>
+  </div>
+</div>
+
+<!-- Game Launch Confirmation Modal -->
+<div class="modal" id="gameModal">
+  <div class="modal-content">
+    <h2 id="gameTitle">Game</h2>
+    <p style="margin: 1rem 0;">Confirm to enter the game room.</p>
+    <button class="btn" onclick="alert('Launching game...')">Confirm</button>
+    <button class="btn" style="background:#4b5563; margin-left:10px;" onclick="closeModal('gameModal')">Cancel</button>
+  </div>
+</div>
+
+<script>
+  // Deposit Modal
+  function openDeposit() {
+    document.getElementById('depositModal').style.display = 'flex';
+  }
+
+  // Game Modal
+  function openGameModal(gameName) {
+    document.getElementById('gameTitle').innerText = gameName;
+    document.getElementById('gameModal').style.display = 'flex';
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).style.display = 'none';
+  }
+
+  // Like Toggle
+  function toggleLike(btn) {
+    btn.style.color = btn.style.color === 'red' ? 'white' : 'red';
+  }
+
+  // Navigation switch
+  function switchTab(tabName) {
+    alert("Navigating to: " + tabName);
+  }
+
+  function handleBannerClick() {
+    alert("Banner clicked");
+  }
+</script>
+
+</body>
+</html>
+
